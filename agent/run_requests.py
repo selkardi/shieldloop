@@ -217,6 +217,7 @@ import json
 import os
 import sys
 import time
+from contextlib import nullcontext
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -248,7 +249,9 @@ def file_hashes(paths):
 def snapshot(docs):
     files = [ROOT / name for name in (
         'agent/graph.py', 'agent/tools.py', 'server.py', 'app/tools/schemas.py',
-        'app/shield_candidate.py', 'app/output_checks.py', 'app/contract_type_checks.py')]
+        'app/shield_candidate.py', 'app/output_checks.py', 'app/contract_type_checks.py',
+        'agent/run_requests.py', 'agent/tracing.py', 'agent/write_guard.py',
+        'app/agent_evidence.py', 'app/deadline_list_checks.py')]
     return {'code': file_hashes(files), 'corpus': {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(docs.glob('ao_*.txt'))}}
 
@@ -267,6 +270,17 @@ def report(run, manifest, outcomes):
         rows.append(f"| {request['id']} | {result.get('status', 'pending')} | "
                     f"{result.get('model_calls', '')} | {result.get('tool_calls_requested', '')} | "
                     f"{result.get('wall_seconds', '')} |")
+    rows += ['', '## Tracing measurements', '',
+             '| Request | Model calls started | Tool calls started | Total tokens | Active seconds | Trace ID |',
+             '|---|---:|---:|---:|---:|---|']
+    for request in manifest['requests']:
+        result = outcomes.get(request['id'], {})
+        measured = result.get('measurements', {})
+        tokens = measured.get('total_tokens')
+        rows.append(f"| {request['id']} | {measured.get('model_calls_started', '')} | "
+                    f"{measured.get('tool_calls_started', '')} | "
+                    f"{tokens if tokens is not None else 'unknown'} | "
+                    f"{result.get('active_seconds', '')} | {result.get('trace_id') or ''} |")
     rows += ['', 'Wall time includes human approval waiting. Tool requests are not necessarily executions.',
              'Full responses, output checks, approvals and messages are in attempts/*.json.',
              'No API keys or environment contents are recorded.']
@@ -289,6 +303,7 @@ def main():
     ap.add_argument('--requests', default='eval/agent_requests.json')
     ap.add_argument('--pause', type=float, default=65)
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--trace', action='store_true', help='Send one trace per request to Langfuse')
     ap.add_argument('--only', nargs='+', help='Request IDs to execute, e.g. req02 req04')
     ap.add_argument('--resume', help='Existing campaign folder; skips completed requests')
     args = ap.parse_args()
@@ -319,7 +334,8 @@ def main():
         run = base / (stamp() + '_' + uuid4().hex[:8])
         manifest = {'started_at_utc': datetime.now(timezone.utc).isoformat(),
                     'docs': str(docs), 'requests': requests, 'snapshot': snapshot(docs),
-                    'human_approval': 'required', 'state_root': str(run / 'state')}
+                    'human_approval': 'required', 'state_root': str(run / 'state'),
+                    'tracing_enabled': args.trace}
         outcomes = {}
 
     known_ids = [r['id'] for r in manifest['requests']]
@@ -334,6 +350,8 @@ def main():
     remaining = [r for r in manifest['requests']
                  if r['id'] in selected
                  and outcomes.get(r['id'], {}).get('status') != 'completed']
+    tracing_enabled = bool(args.trace or manifest.get('tracing_enabled', False))
+    print('Langfuse tracing :', tracing_enabled)
     print('Corpus :', docs)
     print('Demandes restantes :', len(remaining))
     for request in remaining:
@@ -362,7 +380,8 @@ def main():
     if tools.DOCS != server.DOCS or tools.QUARANTINE != server.REGISTRY:
         raise RuntimeError('Agent/server corpus or registry paths differ; no model called.')
     print('Campagne :', run)
-    graph = build_graph()
+    from agent.tracing import RequestTracing
+    graph = build_graph()  # Loads the project .env before tracing starts.
     report(run, manifest, outcomes)
 
     for index, request in enumerate(remaining, 1):
@@ -374,7 +393,13 @@ def main():
         result = {'request_id': request['id'], 'question': request['question'],
                   'started_at_utc': datetime.now(timezone.utc).isoformat()}
         stop = False
+        human_wait = 0.0
+        tracing = RequestTracing(enabled=tracing_enabled, request=request, campaign=run.name)
         try:
+            tracing.start()
+            cfg['callbacks'] = tracing.callbacks
+            cfg['run_name'] = request['id'] + '-graph'
+            cfg['metadata'] = {'campaign': run.name, 'request_id': request['id']}
             graph.invoke({'messages': [('user', request['question'])],
                           'steps': 0, 'limit_reached': False}, cfg)
             while True:
@@ -385,7 +410,16 @@ def main():
                 if not pending:
                     raise RuntimeError('Graph unfinished without an approval request')
                 print('Approbation requise :', json.dumps(pending[0], ensure_ascii=False))
-                approved = input('Autoriser ces ecritures ? [y/N] ').strip().lower() == 'y'
+                approval_context = tracing.client.start_as_current_observation(
+                    as_type='span', name='human-approval',
+                    input={'action_count': len(pending[0].get('approve_write_calls', []))}
+                ) if tracing.client else nullcontext()
+                with approval_context as approval_span:
+                    wait_start = time.perf_counter()
+                    approved = input('Autoriser ces ecritures ? [y/N] ').strip().lower() == 'y'
+                    human_wait += time.perf_counter() - wait_start
+                    if approval_span is not None:
+                        approval_span.update(output={'approved': approved})
                 approvals.append({'request': pending[0], 'approved': approved})
                 graph.invoke(Command(resume=approved), cfg)
             state = graph.get_state(cfg).values
@@ -408,6 +442,17 @@ def main():
             result['messages'] = [m.model_dump(mode='json') for m in snap.values.get('messages', [])]
             result['approvals'] = approvals
             result['wall_seconds'] = round(time.perf_counter() - started, 3)
+            result['human_wait_seconds'] = round(human_wait, 3)
+            result['active_seconds'] = round(max(0, result['wall_seconds'] - human_wait), 3)
+            result['trace_id'] = tracing.trace_id
+            result['measurements'] = tracing.measurements.summary()
+            try:
+                tracing.finish(result)
+            except Exception as trace_error:
+                result['tracing_warning'] = type(trace_error).__name__
+                print('Tracing export warning:', type(trace_error).__name__)
+            if tracing.trace_id:
+                print('Langfuse trace ID :', tracing.trace_id)
             attempt = run / 'attempts' / (stamp() + '_' + request['id'] + '_' + uuid4().hex[:8] + '.json')
             save_json(attempt, result)
             outcomes[request['id']] = result
@@ -424,3 +469,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+

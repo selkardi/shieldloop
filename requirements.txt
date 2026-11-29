@@ -7,3 +7,7 @@ rank-bm25
 fastmcp>=2.10,<3
 pydantic>=2,<3
 # add: chromadb, rank_bm25, sentence-transformers (RAG) · peft, trl, datasets (LoRA)
+langfuse==5.2.0
+langgraph==1.2.24
+langchain-core==1.8.5
+langchain-groq==1.2.1
