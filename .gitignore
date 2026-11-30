@@ -5,3 +5,5 @@ __pycache__/
 data/private/
 eval/report.json
 rag/
+data/incoming/
+data/n8n_intake/
