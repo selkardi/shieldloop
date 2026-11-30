@@ -2,7 +2,7 @@
 
 
 
-1. Strategy: ReAct loop (think, call one tool, read the result, decide the next step), capped at 4 steps, because the next step depends on what the notices contain.
+1. Strategy: ReAct loop (think, call one tool, read the result, decide the next step), capped at 6 steps, because the next step depends on what the notices contain.
 
 2. Reflection: before answering, one self-check with verify_values (every date or figure must appear in the cited notice); if unsupported, correct it or answer NOT FOUND.
 
