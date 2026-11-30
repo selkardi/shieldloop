@@ -32,7 +32,7 @@ Une PME de BTP ou de services interroge un assistant sur des avis de marchés pu
 
 Un bouclier qui nettoie les sources avant le modèle, puis contrôle la réponse après.
 ## AI use declaration (study regulations, section 7)
-- Sara: Claude (Anthropic) for the Streamlit interface and audio input (app/ui.py, app/ui_helpers.py), README drafts, the agent sheet and explanations of Git steps; an early smolagents draft of the agent was not kept (the repo uses the LangGraph agent). All code was run and reviewed by me.
+- Sara: Claude (Anthropic) for the Streamlit interface and audio input (app/ui.py, app/ui_helpers.py), README drafts, the agent sheet and explanations of Git steps; an early smolagents draft of the agent was not kept (the repo uses the LangGraph agent). OpenCode (free model Big Pickle) generated the first AGENTS.md draft with /init; I reviewed and corrected it. All code was run and reviewed by me.
 - Laure: tools to be completed by Laure.
 - Noemi: tools to be completed by Noemi.
 
