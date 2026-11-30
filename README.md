@@ -35,3 +35,11 @@ Un bouclier qui nettoie les sources avant le modèle, puis contrôle la réponse
 - Sara: Claude (Anthropic) for the Streamlit interface and audio input (app/ui.py, app/ui_helpers.py), README drafts, the agent sheet and explanations of Git steps; an early smolagents draft of the agent was not kept (the repo uses the LangGraph agent). All code was run and reviewed by me.
 - Laure: tools to be completed by Laure.
 - Noemi: tools to be completed by Noemi.
+
+## How to verify
+Offline checks (no API key, no Groq call), run from the repo root:
+- `.venv/Scripts/python.exe eval/scripts/check_shield.py`: 25 assertions that the shield filters instruction lines in the poisoned notices.
+- `.venv/Scripts/python.exe eval/check_retrieval.py`: BM25 top-3 recall over the test questions.
+- `.venv/Scripts/python.exe server.py --compare`: checks that the MCP server behaves like the direct Python call on synthetic data (writes to eval/results/mcp_parity/).
+
+The agent needs extra dependencies that are not in requirements.txt: `pip install langgraph langchain-groq`.
