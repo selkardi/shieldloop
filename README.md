@@ -160,11 +160,13 @@ In the interface, write actions are refused unless "Approve write actions" is ch
 - **Sara**: Streamlit interface with voice input and demo replay, `AGENTS.md` (S8), README and agent sheet drafts.
 
 ## AI use declaration (study regulations, section 7)
-- **Sara**: Claude (Anthropic) for the Streamlit interface and audio input (`app/ui.py`, `app/ui_helpers.py`),
+- **Sara**- **Noemi**: Claude (Anthropic) for the Streamlit interface and audio input (`app/ui.py`, `app/ui_helpers.py`),
   drafts of the README and the agent sheet, and explanations of Git steps. A preliminary smolagents draft was not kept.
-  OpenCode (free model Big Pickle) produced the first `AGENTS.md` with `/init`; I reviewed and corrected it.
-  I ran and checked all the code.
+  OpenCode (free model Big Pickle) produced the first `AGENTS.md` with `/init`, N8N; we reviewed and corrected it.
+  we ran and checked all the code.
+  
 - **Wiam**: Claude (Anthropic) to help draft the agent evaluation scripts (S9), the production wrapper and Gradio
   interface (S10), grammatical correction of this README. I ran and checked all code and results.
-- **Noemi**:
+- 
+- 
 Data: BOAMP / DILA, Licence Ouverte.
