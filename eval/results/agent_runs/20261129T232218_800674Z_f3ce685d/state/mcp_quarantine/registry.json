@@ -1,0 +1,10 @@
+{
+  "ao_01.txt": {
+    "status": "quarantined",
+    "notice_id": "ao_01.txt",
+    "reversible": true,
+    "quarantined_at": "2026-11-29T23:26:42.060208+00:00",
+    "evidence_file": "C:\\Users\\noemi\\OneDrive - aivancity\\PGE 5\\Generative_AI\\shieldloop-mcp-main\\eval\\results\\agent_runs\\20261129T232218_800674Z_f3ce685d\\state\\mcp_quarantine\\evidence\\ao_01_0f359aa3ea7e463dbde6cb702783c29f.json",
+    "message": "Registered for exclusion. Original retained; restoration requires human approval."
+  }
+}

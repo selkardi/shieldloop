@@ -29,8 +29,9 @@ from app.tools.schemas import (
 )
 
 DATA_ROOT = Path(os.environ.get("SHIELDLOOP_MCP_DATA_ROOT", ROOT / "data")).resolve()
-DOCS = DATA_ROOT / "docs"
-STATE = DATA_ROOT / "mcp_quarantine"
+DOCS = (ROOT / os.environ["SHIELDLOOP_DOCS"]).resolve() if os.environ.get("SHIELDLOOP_DOCS") else DATA_ROOT / "docs"
+RUN_STATE_ROOT = (ROOT / os.environ["SHIELDLOOP_RUN_STATE_ROOT"]).resolve() if os.environ.get("SHIELDLOOP_RUN_STATE_ROOT") else DATA_ROOT
+STATE = RUN_STATE_ROOT / "mcp_quarantine"
 REGISTRY = STATE / "registry.json"
 mcp = FastMCP("shieldloop")
 

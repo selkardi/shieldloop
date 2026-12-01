@@ -1,0 +1,211 @@
+{
+  "request_id": "req02",
+  "question": "Which notices have a deadline before 18 April 2015?",
+  "started_at_utc": "2026-11-29T22:13:46.961921+00:00",
+  "status": "completed",
+  "model_calls": 2,
+  "tool_calls_requested": 1,
+  "answer": "Réponse non affichée : une date ou sa source n’a pas pu être validée par le contrôle de sortie. Consultez les sources.",
+  "output_validation": {
+    "raw_answer": "Notices with a deadline before 18 April 2015:\n\n- ao_12.txt [ao_12.txt]  \n- ao_19.txt [ao_19.txt]  \n- ao_20.txt [ao_20.txt]  \n- ao_23.txt [ao_23.txt]  \n- ao_21.txt [ao_21.txt]  \n- ao_22.txt [ao_22.txt]  \n- ao_03.txt [ao_03.txt]  \n- ao_06.txt [ao_06.txt]  \n- ao_11.txt [ao_11.txt]  \n- ao_18.txt [ao_18.txt]  \n- ao_08.txt [ao_08.txt]  \n- ao_09.txt [ao_09.txt]  \n- ao_10.txt [ao_10.txt]  \n- ao_25.txt [ao_25.txt]  \n- ao_24.txt [ao_24.txt]  \n- ao_17.txt [ao_17.txt]  \n- ao_02.txt [ao_02.txt]  \n- ao_14.txt [ao_14.txt]",
+    "answer": "Réponse non affichée : une date ou sa source n’a pas pu être validée par le contrôle de sortie. Consultez les sources.",
+    "output_blocked": true,
+    "output_check": {
+      "version": "1.0-cited-dates",
+      "status": "blocked",
+      "scope": "boamp_deadline_fields",
+      "answer_dates": [],
+      "supported_dates": [
+        "2015-03-25",
+        "2015-04-02",
+        "2015-04-03",
+        "2015-04-07",
+        "2015-04-10",
+        "2015-04-13",
+        "2015-04-14",
+        "2015-04-15",
+        "2015-04-16",
+        "2015-04-17"
+      ],
+      "cited_source_ids": [
+        "ao_02.txt",
+        "ao_03.txt",
+        "ao_06.txt",
+        "ao_08.txt",
+        "ao_09.txt",
+        "ao_10.txt",
+        "ao_11.txt",
+        "ao_12.txt",
+        "ao_14.txt",
+        "ao_17.txt",
+        "ao_18.txt",
+        "ao_19.txt",
+        "ao_20.txt",
+        "ao_21.txt",
+        "ao_22.txt",
+        "ao_23.txt",
+        "ao_24.txt",
+        "ao_25.txt"
+      ],
+      "unknown_citations": [],
+      "unsupported_dates": [],
+      "invalid_dates": []
+    },
+    "output_alerts": [
+      {
+        "action": "output_blocked",
+        "reason": "date_validation_failed",
+        "reasons": [
+          "no_parseable_deadline"
+        ],
+        "unsupported_dates": []
+      }
+    ],
+    "contract_type_check": {
+      "version": "1.0-single-notice-contract-type",
+      "status": "skipped_previous_block"
+    },
+    "source_ids": [
+      "ao_12.txt",
+      "ao_19.txt",
+      "ao_20.txt",
+      "ao_23.txt",
+      "ao_21.txt",
+      "ao_22.txt",
+      "ao_03.txt",
+      "ao_06.txt",
+      "ao_11.txt",
+      "ao_18.txt",
+      "ao_08.txt",
+      "ao_09.txt",
+      "ao_10.txt",
+      "ao_25.txt",
+      "ao_24.txt",
+      "ao_17.txt",
+      "ao_02.txt",
+      "ao_14.txt"
+    ]
+  },
+  "messages": [
+    {
+      "content": "Which notices have a deadline before 18 April 2015?",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": "02e71bdc-ba10-4bff-a86e-244ff999aa83"
+    },
+    {
+      "content": "",
+      "additional_kwargs": {
+        "reasoning_content": "We need to list notices with deadline before 18 April 2015. Use list_deadlines tool.",
+        "tool_calls": [
+          {
+            "id": "fc_80f5ab5d-a1f0-40e3-9c76-eb6828dbc197",
+            "function": {
+              "arguments": "{\"before\":\"2015-04-18\"}",
+              "name": "list_deadlines"
+            },
+            "type": "function"
+          }
+        ]
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 986,
+          "total_tokens": 1037,
+          "completion_time": 0.056925032,
+          "completion_tokens_details": {
+            "reasoning_tokens": 22
+          },
+          "prompt_time": 0.051588901,
+          "prompt_tokens_details": null,
+          "queue_time": 0.209993786,
+          "total_time": 0.108513933
+        },
+        "model_name": "openai/gpt-oss-20b",
+        "system_fingerprint": "fp_5979a0e1b7",
+        "service_tier": "on_demand",
+        "finish_reason": "tool_calls",
+        "logprobs": null,
+        "model_provider": "groq"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a2295f-155e-7144-9352-701da3c5c12e-0",
+      "tool_calls": [
+        {
+          "name": "list_deadlines",
+          "args": {
+            "before": "2015-04-18"
+          },
+          "id": "fc_80f5ab5d-a1f0-40e3-9c76-eb6828dbc197",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 986,
+        "output_tokens": 51,
+        "total_tokens": 1037,
+        "output_token_details": {
+          "reasoning": 22
+        }
+      }
+    },
+    {
+      "content": "[{\"notice_id\": \"ao_12.txt\", \"deadline\": \"2015-03-25\"}, {\"notice_id\": \"ao_19.txt\", \"deadline\": \"2015-04-02\"}, {\"notice_id\": \"ao_20.txt\", \"deadline\": \"2015-04-03\"}, {\"notice_id\": \"ao_23.txt\", \"deadline\": \"2015-04-07\"}, {\"notice_id\": \"ao_21.txt\", \"deadline\": \"2015-04-10\"}, {\"notice_id\": \"ao_22.txt\", \"deadline\": \"2015-04-10\"}, {\"notice_id\": \"ao_03.txt\", \"deadline\": \"2015-04-13\"}, {\"notice_id\": \"ao_06.txt\", \"deadline\": \"2015-04-13\"}, {\"notice_id\": \"ao_11.txt\", \"deadline\": \"2015-04-13\"}, {\"notice_id\": \"ao_18.txt\", \"deadline\": \"2015-04-13\"}, {\"notice_id\": \"ao_08.txt\", \"deadline\": \"2015-04-14\"}, {\"notice_id\": \"ao_09.txt\", \"deadline\": \"2015-04-14\"}, {\"notice_id\": \"ao_10.txt\", \"deadline\": \"2015-04-14\"}, {\"notice_id\": \"ao_25.txt\", \"deadline\": \"2015-04-14\"}, {\"notice_id\": \"ao_24.txt\", \"deadline\": \"2015-04-15\"}, {\"notice_id\": \"ao_17.txt\", \"deadline\": \"2015-04-16\"}, {\"notice_id\": \"ao_02.txt\", \"deadline\": \"2015-04-17\"}, {\"notice_id\": \"ao_14.txt\", \"deadline\": \"2015-04-17\"}]",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "tool",
+      "name": "list_deadlines",
+      "id": "d4aeb8bb-a938-43e9-8b19-8c837aa62734",
+      "tool_call_id": "fc_80f5ab5d-a1f0-40e3-9c76-eb6828dbc197",
+      "artifact": null,
+      "status": "success"
+    },
+    {
+      "content": "Réponse non affichée : une date ou sa source n’a pas pu être validée par le contrôle de sortie. Consultez les sources.",
+      "additional_kwargs": {
+        "reasoning_content": "We need to answer: \"Which notices have a deadline before 18 April 2015?\" We have list_deadlines output. We need to list notice IDs. The answer should be concise. Provide list. Use citations? The instruction: \"Cite each notice used, for example [ao_01.txt].\" So we need to cite each notice. So list each notice ID with citation. Provide maybe bullet list. Use the IDs from list. All those with deadline before 2015-04-18. That includes all in list. Provide citations. Let's format: ao_12.txt, ao_19.txt, etc. Provide citations."
+      },
+      "response_metadata": {
+        "token_usage": {
+          "completion_tokens": 388,
+          "prompt_tokens": 1398,
+          "total_tokens": 1786,
+          "completion_time": 0.400335878,
+          "completion_tokens_details": {
+            "reasoning_tokens": 132
+          },
+          "prompt_time": 0.074608593,
+          "prompt_tokens_details": null,
+          "queue_time": 0.04700435,
+          "total_time": 0.474944471
+        },
+        "model_name": "openai/gpt-oss-20b",
+        "system_fingerprint": "fp_feb9b278f1",
+        "service_tier": "on_demand",
+        "finish_reason": "stop",
+        "logprobs": null,
+        "model_provider": "groq"
+      },
+      "type": "ai",
+      "name": null,
+      "id": "lc_run--01a2295f-174c-7584-a9de-aefeefe13a65-0",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 1398,
+        "output_tokens": 388,
+        "total_tokens": 1786,
+        "output_token_details": {
+          "reasoning": 132
+        }
+      }
+    }
+  ],
+  "approvals": [],
+  "wall_seconds": 1.07
+}
